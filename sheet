@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Production Estimator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .input-label {
+            @apply block text-sm font-medium text-gray-700;
+        }
+        .input-field {
+            @apply mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm;
+        }
+        .cost-display {
+            @apply mt-1 text-lg font-semibold text-gray-900;
+        }
+        .total-cost-display {
+            @apply text-2xl font-bold text-indigo-600;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8 max-w-4xl">
+        <div class="bg-white shadow-lg rounded-xl overflow-hidden">
+            <div class="p-6 bg-indigo-600 text-white">
+                <h1 class="text-2xl sm:text-3xl font-bold">Sign Production Estimator</h1>
+                <p class="mt-1 text-indigo-200">Create and calculate estimates for your sign projects.</p>
+            </div>
+
+            <div class="p-6 space-y-8">
+                <!-- Section: Customer & Sign Details -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h2 class="text-lg font-semibold text-gray-800 border-b pb-2 mb-4">Customer Information</h2>
+                        <div class="space-y-4">
+                            <div>
+                                <label for="customerName" class="input-label">Customer Name</label>
+                                <input type="text" id="customerName" class="input-field" placeholder="e.g., John Doe">
+                            </div>
+                            <div>
+                                <label for="companyName" class="input-label">Company (Optional)</label>
+                                <input type="text" id="companyName" class="input-field" placeholder="e.g., Acme Corp">
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-semibold text-gray-800 border-b pb-2 mb-4">Sign Specifications</h2>
+                        <div class="space-y-4">
+                           <div class="grid grid-cols-2 gap-4">
+                               <div>
+                                    <label for="signWidth" class="input-label">Width (in)</label>
+                                    <input type="number" id="signWidth" class="input-field" value="24">
+                               </div>
+                               <div>
+                                    <label for="signHeight" class="input-label">Height (in)</label>
+                                    <input type="number" id="signHeight" class="input-field" value="18">
+                               </div>
+                           </div>
+                            <div>
+                                <label for="signMaterial" class="input-label">Material</label>
+                                <select id="signMaterial" class="input-field">
+                                    <option value="5.50">Vinyl ($5.50/sq ft)</option>
+                                    <option value="12.75">Aluminum ($12.75/sq ft)</option>
+                                    <option value="15.25">Acrylic ($15.25/sq ft)</option>
+                                    <option value="25.00">PVC ($25.00/sq ft)</option>
+                                    <option value="45.00">Illuminated Box ($45.00/sq ft)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section: Cost Breakdown -->
+                <div>
+                    <h2 class="text-lg font-semibold text-gray-800 border-b pb-2 mb-4">Cost Breakdown</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Material Cost -->
+                        <div>
+                            <label class="input-label">Material Cost</label>
+                            <div class="cost-display" id="materialCost">$0.00</div>
+                        </div>
+                        <!-- Design Cost -->
+                        <div>
+                            <label for="designCost" class="input-label">Design Fee</label>
+                            <input type="number" id="designCost" class="input-field" value="75.00" step="5">
+                        </div>
+                        <!-- Labor Cost -->
+                        <div>
+                            <label for="laborHours" class="input-label">Labor (Hours)</label>
+                            <input type="number" id="laborHours" class="input-field" value="2" step="0.5">
+                        </div>
+                         <!-- Labor Rate -->
+                        <div>
+                            <label for="laborRate" class="input-label">Labor Rate ($/hr)</label>
+                            <input type="number" id="laborRate" class="input-field" value="50.00" step="5">
+                        </div>
+                        <!-- Installation Cost -->
+                        <div>
+                            <label for="installationCost" class="input-label">Installation Fee</label>
+                            <input type="number" id="installationCost" class="input-field" value="150.00" step="10">
+                        </div>
+                        <!-- Tax Rate -->
+                        <div>
+                            <label for="taxRate" class="input-label">Tax Rate (%)</label>
+                            <input type="number" id="taxRate" class="input-field" value="6.0" step="0.1">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section: Totals -->
+                <div class="pt-6 border-t-2 border-dashed">
+                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center sm:text-left">
+                        <div>
+                            <p class="text-gray-500">Subtotal</p>
+                            <p class="cost-display" id="subtotalDisplay">$0.00</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-500">Tax</p>
+                            <p class="cost-display" id="taxDisplay">$0.00</p>
+                        </div>
+                        <div class="bg-indigo-50 p-4 rounded-lg sm:text-right">
+                            <p class="text-indigo-800 font-semibold">ESTIMATED TOTAL</p>
+                            <p class="total-cost-display" id="totalDisplay">$0.00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section: Actions -->
+                <div class="flex justify-end space-x-4 pt-6">
+                    <button id="resetButton" class="px-6 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        Reset
+                    </button>
+                    <button id="calculateButton" class="px-6 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        Calculate
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DOM Element Selection ---
+        const widthInput = document.getElementById('signWidth');
+        const heightInput = document.getElementById('signHeight');
+        const materialSelect = document.getElementById('signMaterial');
+        const designCostInput = document.getElementById('designCost');
+        const laborHoursInput = document.getElementById('laborHours');
+        const laborRateInput = document.getElementById('laborRate');
+        const installationCostInput = document.getElementById('installationCost');
+        const taxRateInput = document.getElementById('taxRate');
+
+        const materialCostDisplay = document.getElementById('materialCost');
+        const subtotalDisplay = document.getElementById('subtotalDisplay');
+        const taxDisplay = document.getElementById('taxDisplay');
+        const totalDisplay = document.getElementById('totalDisplay');
+
+        const calculateButton = document.getElementById('calculateButton');
+        const resetButton = document.getElementById('resetButton');
+        
+        // --- Helper Functions ---
+
+        /**
+         * Formats a number into a currency string (e.g., $1,234.56).
+         * @param {number} amount - The number to format.
+         * @returns {string} The formatted currency string.
+         */
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD'
+            }).format(amount);
+        }
+
+        /**
+         * Parses a float value from an input element, returning 0 if invalid.
+         * @param {HTMLElement} element - The input element.
+         * @returns {number} The parsed float value.
+         */
+        function getFloatValue(element) {
+            return parseFloat(element.value) || 0;
+        }
+
+        // --- Core Calculation Logic ---
+
+        /**
+         * Calculates all costs and updates the display.
+         */
+        function calculateEstimate() {
+            // 1. Get all input values
+            const width = getFloatValue(widthInput);
+            const height = getFloatValue(heightInput);
+            const materialCostPerSqFt = getFloatValue(materialSelect);
+            const designCost = getFloatValue(designCostInput);
+            const laborHours = getFloatValue(laborHoursInput);
+            const laborRate = getFloatValue(laborRateInput);
+            const installationCost = getFloatValue(installationCostInput);
+            const taxRate = getFloatValue(taxRateInput) / 100;
+
+            // 2. Perform calculations
+            // Convert dimensions from inches to feet for square footage calculation
+            const areaSqFt = (width * height) / 144;
+            const materialTotalCost = areaSqFt * materialCostPerSqFt;
+            const laborTotalCost = laborHours * laborRate;
+            
+            const subtotal = materialTotalCost + designCost + laborTotalCost + installationCost;
+            const taxAmount = subtotal * taxRate;
+            const total = subtotal + taxAmount;
+
+            // 3. Update the UI with formatted values
+            materialCostDisplay.textContent = formatCurrency(materialTotalCost);
+            subtotalDisplay.textContent = formatCurrency(subtotal);
+            taxDisplay.textContent = formatCurrency(taxAmount);
+            totalDisplay.textContent = formatCurrency(total);
+        }
+
+        /**
+         * Resets the entire form to its default state.
+         */
+        function resetForm() {
+            // This could be done by reloading, but resetting fields is cleaner
+            document.getElementById('customerName').value = '';
+            document.getElementById('companyName').value = '';
+            widthInput.value = '24';
+            heightInput.value = '18';
+            materialSelect.value = '5.50';
+            designCostInput.value = '75.00';
+            laborHoursInput.value = '2';
+            laborRateInput.value = '50.00';
+            installationCostInput.value = '150.00';
+            taxRateInput.value = '6.0';
+            
+            // Recalculate to show the reset values
+            calculateEstimate();
+        }
+
+
+        // --- Event Listeners ---
+        calculateButton.addEventListener('click', calculateEstimate);
+        resetButton.addEventListener('click', resetForm);
+        
+        // Add listeners to all input fields to recalculate on any change for a live experience
+        const inputs = [widthInput, heightInput, materialSelect, designCostInput, laborHoursInput, laborRateInput, installationCostInput, taxRateInput];
+        inputs.forEach(input => {
+            input.addEventListener('input', calculateEstimate);
+        });
+
+        // --- Initial Calculation ---
+        // Run once on page load to initialize the display.
+        window.addEventListener('load', calculateEstimate);
+
+    </script>
+</body>
+</html>
